@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>FinanceFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Боковая навигация (десктоп) -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">💸</span>
+      <span class="logo-text">FinanceFlow</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li>
+        <button class="nav-btn active" data-section="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-section="transactions">
+          <span class="nav-icon">💳</span>
+          <span class="nav-label">Транзакции</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-section="analytics">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Аналитика</span>
+        </button>
+      </li>
+    </ul>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</button>
+    </div>
+  </nav>
+
+  <!-- Основное содержимое -->
+  <main class="main-content">
+
+    <!-- Шапка мобильная -->
+    <header class="mobile-header">
+      <span class="logo-icon">💸</span>
+      <span class="logo-text">FinanceFlow</span>
+      <button class="theme-toggle" id="themeToggleMobile" title="Переключить тему">🌙</button>
+    </header>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="section active" id="dashboard">
+      <div class="section-header">
+        <h1 class="section-title">Dashboard</h1>
+      </div>
+
+      <!-- Виджет баланса -->
+      <div class="balance-card">
+        <div class="balance-label">Текущий баланс</div>
+        <div class="balance-amount" id="balanceAmount">₽ 0.00</div>
+        <div class="balance-stats">
+          <div class="stat-item stat-income">
+            <span class="stat-icon">↑</span>
+            <div class="stat-info">
+              <div class="stat-label">Доходы за месяц</div>
+              <div class="stat-value" id="monthlyIncome">₽ 0.00</div>
+            </div>
+          </div>
+          <div class="stat-item stat-expense">
+            <span class="stat-icon">↓</span>
+            <div class="stat-info">
+              <div class="stat-label">Расходы за месяц</div>
+              <div class="stat-value" id="monthlyExpenses">₽ 0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Круговая диаграмма -->
+      <div class="card chart-card" id="doughnutSection">
+        <h2 class="card-title">Расходы по категориям</h2>
+        <div class="chart-wrapper">
+          <canvas id="doughnutChart"></canvas>
+        </div>
+        <div class="chart-legend" id="doughnutLegend"></div>
+        <div class="empty-chart" id="doughnutEmpty" style="display:none">
+          <span>📭</span>
+          <p>Нет данных за этот месяц</p>
+        </div>
+      </div>
+
+      <!-- Последние транзакции -->
+      <div class="card">
+        <h2 class="card-title">Последние транзакции</h2>
+        <div class="transactions-list" id="recentTransactions">
+          <!-- Заполняется JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRANSACTIONS ===================== -->
+    <section class="section" id="transactions">
+      <div class="section-header">
+        <h1 class="section-title">Транзакции</h1>
+      </div>
+
+      <!-- Фильтры -->
+      <div class="card filters-card">
+        <!-- Период -->
+        <div class="filter-group">
+          <label class="filter-label">Период</label>
+          <div class="tabs-row" id="periodFilter">
+            <button class="tab-btn active" data-period="all">Всё время</button>
+            <button class="tab-btn" data-period="week">Неделя</button>
+            <button class="tab-btn" data-period="month">Месяц</button>
+            <button class="tab-btn" data-period="year">Год</button>
+          </div>
+        </div>
+        <!-- Тип -->
+        <div class="filter-group">
+          <label class="filter-label">Тип</label>
+          <div class="tabs-row" id="typeFilter">
+            <button class="tab-btn active" data-type="all">Все</button>
+            <button class="tab-btn" data-type="expense">Расходы</button>
+            <button class="tab-btn" data-type="income">Доходы</button>
+            <button class="tab-btn" data-type="transfer">Переводы</button>
+          </div>
+        </div>
+        <!-- Категория и поиск -->
+        <div class="filter-row">
+          <div class="filter-group filter-group-select">
+            <label class="filter-label">Категория</label>
+            <select class="filter-select" id="categoryFilter">
+              <option value="all">Все категории</option>
+            </select>
+          </div>
+          <div class="filter-group filter-group-search">
+            <label class="filter-label">Поиск</label>
+            <input type="text" class="filter-input" id="searchFilter" placeholder="Поиск по комментарию…" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Список транзакций -->
+      <div id="transactionsList">
+        <!-- Заполняется JS -->
+      </div>
+    </section>
+
+    <!-- ===================== ANALYTICS ===================== -->
+    <section class="section" id="analytics">
+      <div class="section-header">
+        <h1 class="section-title">Аналитика</h1>
+        <div class="export-buttons">
+          <button class="btn btn-secondary" id="exportCSV">CSV</button>
+          <button class="btn btn-secondary" id="exportJSON">JSON</button>
+        </div>
+      </div>
+
+      <!-- Переключатель периода -->
+      <div class="card">
+        <div class="tabs-row" id="analyticsFilter">
+          <button class="tab-btn active" data-analytics="week">Неделя</button>
+          <button class="tab-btn" data-analytics="month">Месяц</button>
+          <button class="tab-btn" data-analytics="year">Год</button>
+        </div>
+      </div>
+
+      <!-- Столбчатая диаграмма -->
+      <div class="card chart-card">
+        <h2 class="card-title">Расходы по месяцам</h2>
+        <div class="chart-wrapper">
+          <canvas id="barChart"></canvas>
+        </div>
+        <div class="empty-chart" id="barChartEmpty" style="display:none">
+          <span>📭</span>
+          <p>Нет данных за выбранный период</p>
+        </div>
+      </div>
+
+      <!-- Таблица по категориям -->
+      <div class="card">
+        <h2 class="card-title">По категориям</h2>
+        <div id="analyticsTable">
+          <!-- Заполняется JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FAB кнопка -->
+  <button class="fab" id="fabBtn" title="Добавить транзакцию">+</button>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Новая транзакция</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Тип транзакции -->
+        <div class="type-tabs" id="typeTabs">
+          <button class="type-tab active" data-type="expense">Расход</button>
+          <button class="type-tab" data-type="income">Доход</button>
+          <button class="type-tab" data-type="transfer">Перевод</button>
+        </div>
+
+        <!-- Сумма -->
+        <div class="form-group">
+          <input
+            type="number"
+            class="amount-input"
+            id="amountInput"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          />
+        </div>
+
+        <!-- Категории -->
+        <div class="form-group">
+          <label class="form-label">Категория</label>
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Заполняется JS -->
+          </div>
+        </div>
+
+        <!-- Дата -->
+        <div class="form-group">
+          <label class="form-label">Дата</label>
+          <input type="date" class="form-input" id="dateInput" />
+        </div>
+
+        <!-- Комментарий -->
+        <div class="form-group">
+          <label class="form-label">Комментарий</label>
+          <input type="text" class="form-input" id="commentInput" placeholder="Заметка…" />
+        </div>
+
+        <!-- Кнопка сохранения -->
+        <button class="btn btn-primary btn-full" id="saveBtn" disabled>Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Диалог подтверждения удаления -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Удалить транзакцию?</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Это действие нельзя отменить.</p>
+        <div class="confirm-buttons">
+          <button class="btn btn-danger" id="confirmDelete">Да, удалить</button>
+          <button class="btn btn-secondary" id="confirmCancel">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тосты -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Нижняя навигация (мобильная) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bottom-nav-btn active" data-section="dashboard">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+    <button class="bottom-nav-btn" data-section="transactions">
+      <span class="nav-icon">💳</span>
+      <span class="nav-label">Транзакции</span>
+    </button>
+    <button class="bottom-nav-btn" data-section="analytics">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">Аналитика</span>
+    </button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
